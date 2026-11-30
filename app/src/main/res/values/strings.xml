@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sorzor</string>
+    <string name="settings_title">Sorzor Core Config</string>
+    <string name="accessibility_service_label">Sorzor Whole-Screen Control</string>
+    <string name="accessibility_service_description">Allows Sorzor to read, inspect, tap, swipe, type, and control any app across your whole screen.</string>
+    <string name="notification_listener_label">Sorzor Notification Feed</string>
+    <string name="tap_to_speak">ACTIVATE VOICE</string>
+    <string name="listening">LISTENING…</string>
+    <string name="thinking">ANALYZING…</string>
+    <string name="speaking">SPEAKING…</string>
+</resources>

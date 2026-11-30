@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer ambient glow ring -->
+    <path
+        android:pathData="M54,22 A32,32 0 1,1 53.99,22 Z"
+        android:strokeColor="#3800E5FF"
+        android:strokeWidth="4.5" />
+
+    <!-- Segmented orbital brackets (4 precision arcs) -->
+    <path
+        android:pathData="M31.5,31.5 A31.8,31.8 0 0,1 76.5,31.5"
+        android:strokeColor="#FF00E5FF"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.2" />
+    <path
+        android:pathData="M76.5,76.5 A31.8,31.8 0 0,1 31.5,76.5"
+        android:strokeColor="#FF00E5FF"
+        android:strokeLineCap="round"
+        android:strokeWidth="3.2" />
+    <path
+        android:pathData="M24.2,65 A31.8,31.8 0 0,1 24.2,43"
+        android:strokeColor="#FF00FFA3"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+    <path
+        android:pathData="M83.8,43 A31.8,31.8 0 0,1 83.8,65"
+        android:strokeColor="#FF00FFA3"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.4" />
+
+    <!-- Inner core disc -->
+    <path android:pathData="M54,30 A24,24 0 1,1 53.99,30 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="54"
+                android:centerY="48"
+                android:gradientRadius="26"
+                android:type="radial">
+                <item android:color="#FF113566" android:offset="0" />
+                <item android:color="#FF050E20" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M54,30 A24,24 0 1,1 53.99,30 Z"
+        android:strokeColor="#CC00E5FF"
+        android:strokeWidth="1.6" />
+
+    <!-- Futuristic geometric 'S' emblem -->
+    <path
+        android:pathData="M62.5,42.5 L47.5,42.5 C44,42.5 42,44.6 42,47.6 C42,50.8 44.3,52.8 48.2,53.6 L59.8,55.6 C63.6,56.3 66,58.3 66,61.6 C66,64.8 63.6,67 59.8,67 L44.5,67"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.4">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="66"
+                android:endY="67"
+                android:startX="42"
+                android:startY="42"
+                android:type="linear">
+                <item android:color="#FF00FFA3" android:offset="0" />
+                <item android:color="#FF00E5FF" android:offset="0.5" />
+                <item android:color="#FF7DF9FF" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Orbital energy nodes -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,20.2 A2,2 0 1,1 53.99,20.2 Z" />
+    <path
+        android:fillColor="#FF00FFA3"
+        android:pathData="M54,84 A2,2 0 1,1 53.99,84 Z" />
+</vector>
