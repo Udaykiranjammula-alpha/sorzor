@@ -255,13 +255,13 @@ class QuickAssistActivity : AppCompatActivity() {
             return
         }
         voiceOutput.stop()
-        voiceInput.start(executor.historySnapshot())
+        voiceInput.start()
     }
 
     private fun showReply(message: String) {
         binding.tvOverlayResult.text = message
         val speakEnabled = prefs.getBoolean("speak_replies", true)
-        val key = prefs.getString("api_key", "").orEmpty()
+        val key = "" // Replies use local speech only.
         if (speakEnabled && key.isNotBlank()) {
             binding.overlayHud.setMode(JarvisHudView.Mode.SPEAKING)
             binding.tvOverlayStatus.text = "SPEAKING"

@@ -1,5 +1,14 @@
 # Sorzor
 
+## [Interactive preview](https://udaykiranjammula-alpha.github.io/sorzor/)
+
+Voice input requires Android 12 or newer with an installed on-device recognizer. Otherwise type a command. Try “flashlight on” or “volume down”. Background commands start with “Hey Zor”.
+
+Enable the text switch and save a Gemini key to send the current question. The microphone path stays local. Screen automation is disabled in this branch. Explicit voice previews and key tests require the switch. The debug APK built and verified. Offline speech still needs a device test.
+
+<details><summary>Original release documentation and legacy setup</summary>
+
+
 **Sorzor** is a native Android AI voice assistant featuring a holographic HUD interface, continuous background **"Hey Zor"** wake listening, and an autonomous vision + accessibility agent capable of operating apps across your whole screen.
 
 ## Features
@@ -81,3 +90,5 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
    - Enable **Whole-Screen Control** (Accessibility Service) for screen reading, floating **`S`** orb, gestures, and multi-step automation.
    - Enable **Notification Feed** (Notification Listener) if you want Sorzor to read active notifications.
 3. Toggle **Zor Wake: On** to keep **"Hey Zor"** listening active both inside Sorzor and in the background across other apps.
+
+</details>

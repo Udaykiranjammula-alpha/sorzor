@@ -107,7 +107,7 @@ class ZorBackgroundService : Service() {
                     PhoneAccessibilityService.instance?.showTaskBanner("Zor: ${message.take(70)}")
                     PhoneAccessibilityService.instance?.hideTaskBanner(delayMs = 2400L)
                     val speakEnabled = prefs.getBoolean("speak_replies", true)
-                    val key = prefs.getString("api_key", "").orEmpty()
+                    val key = "" // Replies use local speech only.
                     voiceOutput.speak(
                         message,
                         key,
@@ -168,6 +168,10 @@ class ZorBackgroundService : Service() {
                 }
 
                 override fun onVoiceError(message: String) {
+                    if (message.startsWith("Offline speech unavailable")) {
+                        stopSelf()
+                        return
+                    }
                     taskBusy = false
                     scheduleRearm(600L)
                 }
@@ -225,7 +229,7 @@ class ZorBackgroundService : Service() {
                 stopSelf()
                 return@postDelayed
             }
-            voiceInput.start(executor.historySnapshot(), wakeOnly = true)
+            voiceInput.start(wakeOnly = true)
         }, delayMs)
     }
 

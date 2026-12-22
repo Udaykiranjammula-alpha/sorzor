@@ -89,7 +89,11 @@ class VoiceOutput(context: Context) : TextToSpeech.OnInitListener {
             return
         }
         val clean = message.take(450).trim()
-        if (apiKey.isBlank()) return
+        if (apiKey.isBlank()) {
+            onCompleteCallback = null
+            onDone?.invoke()
+            return
+        }
         val voiceName = prefs.getString("voice_name", DEFAULT_VOICE).orEmpty().ifBlank { DEFAULT_VOICE }
         isSpeaking = true
         speechJob = scope.launch {

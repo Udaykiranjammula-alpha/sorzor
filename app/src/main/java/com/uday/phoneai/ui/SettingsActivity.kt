@@ -35,6 +35,16 @@ class SettingsActivity : AppCompatActivity() {
             "Phone speech recognition: ${if (speech) "available" else "using fast Gemini voice"}. " +
             "Phone speech output: ${if (voices) "available" else "using cached Gemini voice"}."
 
+        binding.switchCloudText.isChecked = prefs.getBoolean("cloud_text", false)
+        fun updateOnlineActions(enabled: Boolean) {
+            binding.btnTestApiKey.isEnabled = enabled
+            binding.btnPreviewVoice.isEnabled = enabled
+        }
+        updateOnlineActions(binding.switchCloudText.isChecked)
+        binding.switchCloudText.setOnCheckedChangeListener { _, enabled ->
+            prefs.edit().putBoolean("cloud_text", enabled).apply()
+            updateOnlineActions(enabled)
+        }
         binding.etApiKey.setText(prefs.getString("api_key", ""))
         binding.switchSpeakReplies.isChecked = prefs.getBoolean("speak_replies", true)
         binding.switchAutoListen.isChecked = prefs.getBoolean("auto_listen", false)
@@ -78,6 +88,7 @@ class SettingsActivity : AppCompatActivity() {
 
         binding.btnSaveSettings.setOnClickListener {
             prefs.edit()
+                .putBoolean("cloud_text", binding.switchCloudText.isChecked)
                 .putString("api_key", binding.etApiKey.text.toString().trim())
                 .putString("voice_name", selectedVoiceId())
                 .putBoolean("speak_replies", binding.switchSpeakReplies.isChecked)
@@ -139,7 +150,7 @@ class SettingsActivity : AppCompatActivity() {
             }
             withContext(Dispatchers.Main) {
                 binding.tvApiStatus.text = result
-                binding.btnTestApiKey.isEnabled = true
+                binding.btnTestApiKey.isEnabled = binding.switchCloudText.isChecked
             }
         }
     }

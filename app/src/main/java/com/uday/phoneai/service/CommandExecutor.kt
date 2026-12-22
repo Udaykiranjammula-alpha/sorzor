@@ -59,7 +59,9 @@ class CommandExecutor(
         }
         callbacks.onUserMessage(raw.trim())
 
-        val lower = command.lowercase(Locale.ROOT)
+        val lower = command.lowercase(Locale.ROOT).trimEnd('.', '!', '?')
+            .replace("turn on the flashlight", "turn on flashlight")
+            .replace("turn off the flashlight", "turn off flashlight")
         // Multi-step or in-app tasks go straight to the autonomous live-screen task agent.
         if (looksLikeMultiStepTask(lower)) {
             runAutonomousTask(command)
@@ -79,7 +81,7 @@ class CommandExecutor(
             lower == "flashlight off" || lower == "turn off flashlight" || lower == "torch off" || lower == "turn off torch" ->
                 finish(DeviceController.setFlashlight(context, false))
             lower == "volume up" -> finish(DeviceController.adjustVolume(context, AudioManager.ADJUST_RAISE))
-            lower == "volume down" -> finish(DeviceController.adjustVolume(context, AudioManager.ADJUST_LOWER))
+            lower == "volume down" || lower == "lower the volume" -> finish(DeviceController.adjustVolume(context, AudioManager.ADJUST_LOWER))
             lower == "mute" || lower == "mute volume" -> finish(DeviceController.adjustVolume(context, AudioManager.ADJUST_MUTE))
             lower == "unmute" || lower == "unmute volume" -> finish(DeviceController.adjustVolume(context, AudioManager.ADJUST_UNMUTE))
             lower == "silent mode" || lower == "set silent" -> finish(DeviceController.setRingerMode(context, AudioManager.RINGER_MODE_SILENT, "silent"))
@@ -335,6 +337,10 @@ class CommandExecutor(
     }
 
     private fun runAutonomousTask(goal: String, leaveForeground: Boolean = true) {
+        if (!prefs.getBoolean("cloud_screen", false)) {
+            finish("Screen sharing is disabled. Use a local command instead.")
+            return
+        }
         if (PhoneAccessibilityService.instance == null) {
             finish("Enable Sorzor Whole-Screen Control in Config first.")
             return
@@ -463,6 +469,10 @@ class CommandExecutor(
     }
 
     private fun askAi(prompt: String) {
+        if (!prefs.getBoolean("cloud_text", false)) {
+            finish("This question needs online AI. Enable text requests in Settings to use Gemini.")
+            return
+        }
         val key = prefs.getString("api_key", "").orEmpty()
         if (key.isBlank()) {
             finish("Set a Gemini API key in Config to ask general questions.")
@@ -470,7 +480,7 @@ class CommandExecutor(
         }
         conversation.addLast("user" to prompt)
         while (conversation.size > 12) conversation.removeFirst()
-        val turns = conversation.toList()
+        val turns = listOf("user" to prompt)
         callbacks.onStatus("THINKING…")
         scope.launch(Dispatchers.IO) {
             val answer = try {
@@ -478,7 +488,7 @@ class CommandExecutor(
                 turns.forEach { (role, text) ->
                     contents.put(JSONObject().put("role", role).put("parts", JSONArray().put(JSONObject().put("text", text))))
                 }
-                GeminiClient.generateText(key, contents)
+                if (prefs.getBoolean("cloud_text", false)) GeminiClient.generateText(key, contents) else "Cloud AI disabled."
             } catch (e: Exception) {
                 "AI request failed: ${e.localizedMessage}"
             }

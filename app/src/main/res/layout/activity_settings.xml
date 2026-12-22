@@ -165,6 +165,13 @@
                     android:textSize="11sp" />
 
                 <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchCloudText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Allow Gemini for complex questions (current text only)"
+                    android:textColor="#FFFFFF" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
                     android:id="@+id/switchSpeakReplies"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
